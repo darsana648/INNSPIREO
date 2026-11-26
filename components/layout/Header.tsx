@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { nav, site } from "@/lib/site";
 import Arrow from "@/components/ui/Arrow";
+import Logo from "@/components/ui/Logo";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -58,15 +58,9 @@ export default function Header() {
             className="relative z-10 block shrink-0"
             aria-label={`${site.name} — home`}
           >
-            <Image
-              src={site.logo}
-              alt={site.name}
-              width={190}
-              height={52}
-              priority
-              className={`w-[132px] transition-all duration-500 md:w-[168px] ${
-                scrolled ? "md:w-[148px]" : ""
-              }`}
+            <Logo
+              compact={scrolled}
+              className="transition-all duration-500"
             />
           </Link>
 
@@ -137,13 +131,7 @@ export default function Header() {
       >
         <div className="shell flex h-full flex-col py-6">
           <div className="flex items-center justify-between">
-            <Image
-              src={site.logo}
-              alt={site.name}
-              width={168}
-              height={46}
-              className="w-[132px]"
-            />
+            <Logo />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

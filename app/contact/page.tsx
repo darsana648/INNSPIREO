@@ -21,7 +21,7 @@ export default function ContactPage() {
         script={contactPage.script}
         title={contactPage.title}
         intro={contactPage.intro}
-        image="/images/g-12.webp"
+        image="/images/g-arch.webp"
         crumb="Contact"
       />
 

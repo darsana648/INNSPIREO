@@ -24,7 +24,7 @@ export default function AboutPage() {
         script={aboutPage.script}
         title={aboutPage.title}
         intro={aboutPage.intro[0]}
-        image="/images/about-wide.jpg"
+        image="/images/banner-wide.webp"
         crumb="About Us"
       />
 
@@ -110,7 +110,7 @@ export default function AboutPage() {
                   <div className="zoom relative aspect-3/4 w-full">
                     <Image
                       src={m.image}
-                      alt={m.name}
+                      alt=""
                       fill
                       sizes="(min-width: 768px) 24rem, 92vw"
                       className="object-cover"

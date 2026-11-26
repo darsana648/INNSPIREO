@@ -12,7 +12,7 @@ content and information architecture from Innspireo, design system from Fidalgo.
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v4 (CSS-first `@theme` config) |
 | Fonts | `next/font/google` — Jost, Cormorant, Mrs Saint Delafield |
-| Images | `next/image`, served from `public/images` |
+| Images | Generated vector artwork, rasterised to WebP with `sharp` |
 
 No UI library, no animation library. The scroll reveals, counters, marquee and
 accordion are ~40 lines each of plain React with `IntersectionObserver`.
@@ -70,8 +70,37 @@ components/
   ui/                 Reveal, Counter, Marquee, Accordion, SectionHeading, Arrow
 lib/
   site.ts             ALL copy and data
-public/images/        brand images pulled from innspireo.com
+scripts/
+  generate-images.mjs draws every image in public/images
+public/images/        generated artwork (WebP)
 ```
+
+## Imagery
+
+No photography and no client assets ship with this project. Every image is
+drawn from scratch by [`scripts/generate-images.mjs`](scripts/generate-images.mjs)
+and rasterised to WebP with `sharp`:
+
+```bash
+node scripts/generate-images.mjs
+```
+
+17 images, ~300 kB in total. They follow the same design language as the rest
+of the site — deep viridian ground, thin gold line work, arch motifs, fine
+grain — so the page reads as one piece: an arcaded hero, a banquet hall banner,
+an arched-window portrait, nine service emblems and five gallery motifs. The
+script shares a set of drawing primitives (`arch`, `palm`, `star`, `rings`,
+`speckle`), so editing a scene and re-running regenerates everything
+consistently.
+
+The brand wordmark is likewise typographic, not an image — see
+[`components/ui/Logo.tsx`](components/ui/Logo.tsx), which sets the name in the
+site's own display face beside an arch glyph.
+
+**These are illustrations, not photographs.** For launch, swap in real photos
+of the properties, teams and events (or licensed stock). Each one is a single
+path change in `lib/site.ts`; the real logo replaces `Logo.tsx` with an
+`<Image>`.
 
 ### Editing content
 
@@ -102,8 +131,8 @@ These need a decision or real data before launch:
    `info@innspireo.com`, and the jobs subdomain lists a different phone,
    email and address. This build uses `info@innspireo.com` and
    `+91 94474 97186`. Confirm which are current.
-7. **`public/images/about-main.webp` is 2.8 MB.** `next/image` resizes it on
-   delivery, but it is worth re-exporting smaller at source.
+7. **Imagery is illustration, not photography** — see the section above.
+   Real photos and the real logo should replace it before launch.
 
 ## Accessibility
 

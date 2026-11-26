@@ -10,7 +10,6 @@ export const site = {
     "Expert hospitality management, staffing, training, and event solutions in Kochi.",
   description:
     "A 360-degree hospitality solutions provider headquartered in Kochi, Kerala, with nearly three decades of industry experience.",
-  logo: "/images/logo.webp",
   contact: {
     email: "info@innspireo.com",
     phone: "+91 94474 97186",
@@ -112,12 +111,12 @@ export const about = {
   ],
   cta: { label: "Read More", href: "/about" },
   collage: [
-    "/images/g-7.webp",
-    "/images/g-8.webp",
-    "/images/g-10.webp",
-    "/images/g-12.webp",
+    "/images/g-glass.webp",
+    "/images/g-cup.webp",
+    "/images/g-setting.webp",
+    "/images/g-arch.webp",
   ],
-  portrait: "/images/about-main.webp",
+  portrait: "/images/portrait-arch.webp",
 };
 
 /* -------------------------------------------------------------- services */
@@ -164,7 +163,7 @@ export const services: Service[] = [
     title: "Turnaround & Profit Management",
     tagline: "Fix What Is Broken. Grow What Works",
     body: "Audits, cost control and revenue strategy for loss-making or low-rated businesses. We optimise revenue, reduce costs and revive underperforming operations.",
-    image: "/images/svc-rating.webp",
+    image: "/images/svc-turnaround.webp",
   },
   {
     n: "06",
@@ -192,7 +191,7 @@ export const services: Service[] = [
     title: "Events & Outdoor Catering",
     tagline: "Your Event. Our Execution. Zero Stress.",
     body: "Weddings, private parties, corporate events and customised outdoor catering — complete solutions for social and hospitality events.",
-    image: "/images/g-1-1.webp",
+    image: "/images/svc-events.webp",
   },
   {
     n: "10",
@@ -213,7 +212,7 @@ export const services: Service[] = [
     title: "Hotels & Restaurants",
     tagline: "Our Own Table",
     body: "Our own branded chain of hotels, restaurants and signature cafes — we run what we recommend.",
-    image: "/images/g-12.webp",
+    image: "/images/g-arch.webp",
   },
 ];
 
@@ -242,7 +241,7 @@ export const tiles = [
     kicker: "Events",
     title: "Outdoor Catering",
     href: "/services",
-    image: "/images/g-1-1.webp",
+    image: "/images/svc-events.webp",
   },
 ];
 
@@ -257,7 +256,7 @@ export const recruitment = {
     "Innspireo opens doors to global hospitality and culinary careers, connecting candidates with hotels, resorts and fine-dining brands worldwide through exclusive listings.",
   ],
   cta: { label: "Find Right Staff", href: "/contact" },
-  image: "/images/about-wide.jpg",
+  image: "/images/banner-wide.webp",
 };
 
 /* ------------------------------------------------------------------- faq */
@@ -307,21 +306,21 @@ export const testimonials = [
       "They rebuilt our kitchen brigade in six weeks and the floor has never run smoother. The training stuck because they ran it on our floor, with our team.",
     name: "Hotel General Manager",
     role: "Boutique Hotel, Kochi",
-    image: "/images/g-7.webp",
+    image: "/images/g-glass.webp",
   },
   {
     quote:
       "We went from a loss-making restaurant to a profitable one in two quarters. The audit was blunt, the plan was practical, and they stayed until the numbers moved.",
     name: "Managing Partner",
     role: "Fine Dining, Kerala",
-    image: "/images/g-8.webp",
+    image: "/images/g-cup.webp",
   },
   {
     quote:
       "From feasibility to grand opening they handled every detail of our cafe launch. SOPs, menu costing, hiring — all of it in one place.",
     name: "Founder",
     role: "Specialty Cafe, Ernakulam",
-    image: "/images/g-10.webp",
+    image: "/images/g-setting.webp",
   },
 ];
 
@@ -334,11 +333,11 @@ export const testimonialsIntro = {
 /* --------------------------------------------------------------- gallery */
 
 export const gallery = [
-  "/images/g-7.webp",
-  "/images/g-8.webp",
-  "/images/g-10.webp",
-  "/images/g-12.webp",
-  "/images/g-1-1.webp",
+  "/images/g-glass.webp",
+  "/images/g-cup.webp",
+  "/images/g-setting.webp",
+  "/images/g-arch.webp",
+  "/images/g-cloche.webp",
 ];
 
 /* ------------------------------------------------------------------- cta */
@@ -351,7 +350,7 @@ export const cta = {
   quote:
     "Whether you are starting fresh or scaling up, we are here to elevate your entire hospitality journey.",
   button: { label: "Connect With Us", href: "/contact" },
-  image: "/images/about-wide.jpg",
+  image: "/images/banner-wide.webp",
 };
 
 /* ------------------------------------------------------------ about page */
@@ -391,7 +390,7 @@ export const aboutPage = {
         name: "Biju Mohamed",
         role: "Director of Hospitality — Culinary & F&B Operations",
         bio: "Thirty years of experience in culinary and F&B operations across India and the Middle East.",
-        image: "/images/about-main.webp",
+        image: "/images/portrait-arch.webp",
       },
     ],
   },

@@ -44,7 +44,7 @@ export default function TermsPage() {
         kicker="Legal"
         script="The small print"
         title={["Terms &", "Conditions"]}
-        image="/images/about-wide.jpg"
+        image="/images/banner-wide.webp"
         crumb="Terms"
       />
 

@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { quickLinks, site } from "@/lib/site";
+import Logo from "@/components/ui/Logo";
 import Marquee from "@/components/ui/Marquee";
 import Reveal from "@/components/ui/Reveal";
 
@@ -65,13 +65,7 @@ export default function Footer() {
       <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10">
         <div>
           <Link href="/" aria-label={`${site.name} — home`}>
-            <Image
-              src={site.logo}
-              alt={site.name}
-              width={190}
-              height={52}
-              className="w-[160px]"
-            />
+            <Logo />
           </Link>
           <p className="mt-6 max-w-sm text-[0.95rem] leading-[1.75] text-body/75">
             {site.tagline}

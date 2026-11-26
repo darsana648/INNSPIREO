@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens.
+   Palette, type scale and rhythm mirror the Fidalgo reference theme
+   (viridian-green skin): deep green ground, tan/gold accent, thin
+   wide-tracked uppercase Jost headings, Cormorant for display serif.
+------------------------------------------------------------------- */
+
+@theme {
+  /* ground */
+  --color-ground: #102b2a;
+  --color-ground-deep: #042726;
+  --color-box: #1f3634;
+
+  /* accent */
+  --color-gold: #b58c67;
+  --color-gold-soft: #c49871;
+  --color-rule: #c9a581;
+
+  /* ink */
+  --color-body: #ced8d8;
+  --color-heading: #ffffff;
+
+  /* type */
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-script: var(--font-script), cursive;
+
+  /* layout */
+  --spacing-section: 7.5rem;
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.647;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Fidalgo heading scale: Jost, light, uppercase, wide tracking */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: 0.15em;
+  }
+  h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    line-height: 1.39;
+    letter-spacing: 0.12em;
+  }
+  h4 {
+    font-size: 1.3125rem;
+    line-height: 1.476;
+    letter-spacing: 0.13em;
+  }
+  h5 {
+    font-size: 1.0625rem;
+    line-height: 1.588;
+    letter-spacing: 0.14em;
+  }
+  h6 {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.9166;
+    letter-spacing: 0.15em;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: #fff;
+  }
+
+  /* visible keyboard focus on the dark ground */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-rule);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------- shell */
+  .shell {
+    width: 100%;
+    max-width: 1300px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* ------------------------------------- small caps label */
+  /* The theme's "/ FIND US" kicker: tiny, wide-tracked, gold */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .kicker::before {
+    content: "/";
+    opacity: 0.7;
+  }
+
+  /* ------------------------------- handwritten script accent */
+  .script {
+    font-family: var(--font-script);
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    line-height: 1;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-gold);
+  }
+
+  /* ---------------------------------------------- buttons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-heading);
+    overflow: hidden;
+    /* own stacking context, so the wipe layer below cannot escape behind
+       the section background */
+    isolation: isolate;
+    transition:
+      color 0.45s ease,
+      border-color 0.45s ease;
+  }
+
+  /* gold wipe from the left on hover */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 0;
+  }
+
+  .btn > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn:hover {
+    border-color: var(--color-gold);
+    color: #fff;
+  }
+
+  .btn:hover::after {
+    transform: scaleX(1);
+  }
+
+  .btn--solid {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  .btn--solid::after {
+    background: transparent;
+  }
+
+  .btn--solid:hover {
+    background: transparent;
+    border-color: var(--color-rule);
+  }
+
+  /* underlined text link with arrow — the theme's "Read more" */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-heading);
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 45%, transparent);
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .link-arrow svg {
+    transition: transform 0.35s ease;
+  }
+
+  .link-arrow:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  .link-arrow:hover svg {
+    transform: translateX(5px);
+  }
+
+  /* ------------------------------------------- hairlines */
+  .rule {
+    height: 1px;
+    background: color-mix(in srgb, var(--color-rule) 28%, transparent);
+  }
+
+  /* ---------------------------------- image hover zoom */
+  .zoom {
+    overflow: hidden;
+  }
+
+  .zoom img {
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
+  }
+
+  .zoom:hover img {
+    transform: scale(1.07);
+  }
+
+  /* --------------------------- dotted leader (menu list) */
+  /* The theme's price list: name ....... price */
+  .leader {
+    flex: 1 1 auto;
+    height: 1px;
+    margin-inline: 1rem;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-rule) 60%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 7px 1px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    align-self: flex-end;
+    margin-bottom: 0.45rem;
+  }
+}
+
+@layer utilities {
+  /* -------------------------------- scroll reveal (fade-up) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(38px);
+    transition:
+      opacity 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --------------------------------------- marquee strip */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+  }
+}

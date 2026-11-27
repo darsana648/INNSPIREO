@@ -58,7 +58,7 @@ hover zoom), `.reveal` and `.marquee-track`.
 app/
   layout.tsx          fonts, metadata, header/footer shell, skip link
   page.tsx            home
-  about/ services/ contact/ terms/
+  about/ services/ jobs/ contact/ terms/
   not-found.tsx
   globals.css         design tokens + component classes
 components/
@@ -66,7 +66,7 @@ components/
                       FloatingActions (WhatsApp + back-to-top)
   sections/           Hero, FindUs, Stats, AboutIntro, Tiles, ServicesList,
                       Recruitment, ParallaxBand, Testimonials, GalleryStrip,
-                      FaqSection, PageHero, ContactForm
+                      FaqSection, PageHero, ContactForm, JobBoard
   ui/                 Reveal, Counter, Marquee, Accordion, SectionHeading, Arrow
 lib/
   site.ts             ALL copy and data
@@ -85,13 +85,23 @@ and rasterised to WebP with `sharp`:
 node scripts/generate-images.mjs
 ```
 
-17 images, ~300 kB in total. They follow the same design language as the rest
-of the site — deep viridian ground, thin gold line work, arch motifs, fine
-grain — so the page reads as one piece: an arcaded hero, a banquet hall banner,
-an arched-window portrait, nine service emblems and five gallery motifs. The
-script shares a set of drawing primitives (`arch`, `palm`, `star`, `rings`,
-`speckle`), so editing a scene and re-running regenerates everything
-consistently.
+18 images, ~440 kB in total. They follow the same design language as the rest
+of the site — deep viridian ground, gold line work, arch motifs, fine grain —
+so the page reads as one piece.
+
+The hero and the careers banner are a **fine-dining room**: an arcade of
+arches with bottle shelving and banquette seating, a row of glowing pendants,
+and a fully dressed table in the foreground with place settings, glassware, a
+wine bottle, candles and flowers. The rest are a banquet-hall banner, an
+arched-window portrait with drapery and a sill still life, nine service
+emblems and five gallery motifs.
+
+Every frame is filled rather than sparse: corner brackets, concentric rings,
+diagonal hatching inside the arches and a diamond fleuron keep the composition
+from reading as empty. The script shares a library of drawing primitives
+(`arch`, `bottle`, `wineGlass`, `setting`, `pendant`, `candle`, `floral`,
+`shelf`, `hatch`, `corners`, `fleuron`), so editing a scene and re-running
+regenerates everything consistently.
 
 The brand wordmark is likewise typographic, not an image — see
 [`components/ui/Logo.tsx`](components/ui/Logo.tsx), which sets the name in the
@@ -133,6 +143,11 @@ These need a decision or real data before launch:
    `+91 94474 97186`. Confirm which are current.
 7. **Imagery is illustration, not photography** — see the section above.
    Real photos and the real logo should replace it before launch.
+8. **The twelve vacancies on `/jobs` are samples** (`jobs` in `lib/site.ts`).
+   Replace them with real openings, or wire the page to whatever system the
+   team keeps them in. Category counts and the page's four figures are derived
+   from the list, so they stay correct automatically. "Apply" opens a prefilled
+   email — point it at an ATS when there is one.
 
 ## Accessibility
 

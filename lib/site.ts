@@ -41,22 +41,25 @@ export const site = {
       href: "https://www.instagram.com/innspire.hospitality/",
     },
   ],
-  jobPortal: "https://jobs.innspireo.com/",
+  /** Careers board lives on this site now, not on a separate portal. */
+  jobsPath: "/jobs",
 };
 
-export const nav = [
+export type NavItem = { label: string; href: string; external?: boolean };
+
+export const nav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Services", href: "/services" },
-  { label: "Find Job", href: site.jobPortal, external: true },
+  { label: "Find Job", href: site.jobsPath },
   { label: "Contact", href: "/contact" },
 ];
 
-export const quickLinks = [
+export const quickLinks: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Services", href: "/services" },
-  { label: "Recruitment", href: site.jobPortal, external: true },
+  { label: "Recruitment", href: site.jobsPath },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -82,7 +85,7 @@ export const hero = {
     "Hospitality Academies",
     "Signature Events & Catering",
   ],
-  primaryCta: { label: "Job Seeker", href: site.jobPortal },
+  primaryCta: { label: "Job Seeker", href: site.jobsPath },
   secondaryCta: { label: "Employer", href: "/contact" },
 };
 
@@ -414,4 +417,197 @@ export const contactPage = {
   title: ["Innspire Hospitality", "Consultants"],
   intro:
     "Tell us about your property, your team or your launch. We will come back to you with a plan, not a brochure.",
+};
+
+/* ------------------------------------------------------------ jobs page */
+
+export const jobCategories = [
+  "Culinary & Kitchen",
+  "F&B Service",
+  "Front Office & Reception",
+  "Hotel Management & Operations",
+  "Event & Banquet",
+  "Housekeeping & Laundry",
+  "Spa, Wellness & Recreation",
+  "Maintenance & Facilities",
+] as const;
+
+export type JobCategory = (typeof jobCategories)[number];
+
+export type Job = {
+  id: string;
+  title: string;
+  category: JobCategory;
+  location: string;
+  type: string;
+  experience: string;
+  summary: string;
+};
+
+/**
+ * NOTE: sample vacancies. Replace with the real openings (or wire this page
+ * to whatever system the team keeps them in) before launch.
+ */
+export const jobs: Job[] = [
+  {
+    id: "sous-chef-dubai",
+    title: "Sous Chef",
+    category: "Culinary & Kitchen",
+    location: "Dubai, UAE",
+    type: "Full time",
+    experience: "5+ years",
+    summary:
+      "Run the pass alongside the Head Chef in a 120-cover modern European kitchen. Ownership of sections, rosters and food cost.",
+  },
+  {
+    id: "chef-de-partie-kochi",
+    title: "Chef de Partie",
+    category: "Culinary & Kitchen",
+    location: "Kochi, Kerala",
+    type: "Full time",
+    experience: "2-4 years",
+    summary:
+      "Lead a section in a busy hotel kitchen. Strong fundamentals in Indian and continental cookery, and a steady hand in service.",
+  },
+  {
+    id: "pastry-chef-muscat",
+    title: "Pastry Chef",
+    category: "Culinary & Kitchen",
+    location: "Muscat, Oman",
+    type: "Full time",
+    experience: "4+ years",
+    summary:
+      "Own the dessert menu and viennoiserie programme for a five-star property, including banquets and in-room dining.",
+  },
+  {
+    id: "commis-kochi",
+    title: "Commis I",
+    category: "Culinary & Kitchen",
+    location: "Kochi, Kerala",
+    type: "Full time",
+    experience: "1-2 years",
+    summary:
+      "Prep, mise en place and section support. A first step into a structured brigade with real training behind it.",
+  },
+  {
+    id: "bartender-goa",
+    title: "Bartender",
+    category: "F&B Service",
+    location: "Goa",
+    type: "Full time",
+    experience: "2-4 years",
+    summary:
+      "Craft cocktails and classics for a high-volume resort bar. Confident with guests and quick behind the station.",
+  },
+  {
+    id: "steward-kochi",
+    title: "F&B Service Steward",
+    category: "F&B Service",
+    location: "Kochi, Kerala",
+    type: "Full time",
+    experience: "0-2 years",
+    summary:
+      "Floor service across restaurant and room service. Training provided; attitude matters more than the CV.",
+  },
+  {
+    id: "front-office-kochi",
+    title: "Front Office Executive",
+    category: "Front Office & Reception",
+    location: "Kochi, Kerala",
+    type: "Full time",
+    experience: "1-3 years",
+    summary:
+      "Check-in, check-out and everything in between. Comfortable on a PMS and calm at a busy desk.",
+  },
+  {
+    id: "guest-relations-doha",
+    title: "Guest Relations Executive",
+    category: "Front Office & Reception",
+    location: "Doha, Qatar",
+    type: "Full time",
+    experience: "2+ years",
+    summary:
+      "Look after VIP arrivals and resolve guest issues before they become complaints. A second language is welcome.",
+  },
+  {
+    id: "restaurant-manager-bengaluru",
+    title: "Restaurant Manager",
+    category: "Hotel Management & Operations",
+    location: "Bengaluru, Karnataka",
+    type: "Full time",
+    experience: "6+ years",
+    summary:
+      "P&L responsibility for a standalone fine-dining restaurant: covers, costs, rosters and the guest experience.",
+  },
+  {
+    id: "banquet-captain-kochi",
+    title: "Banquet Captain",
+    category: "Event & Banquet",
+    location: "Kochi, Kerala",
+    type: "Full time",
+    experience: "3+ years",
+    summary:
+      "Run weddings and corporate functions end to end, from setup through service to teardown.",
+  },
+  {
+    id: "housekeeping-supervisor-tvm",
+    title: "Housekeeping Supervisor",
+    category: "Housekeeping & Laundry",
+    location: "Thiruvananthapuram, Kerala",
+    type: "Full time",
+    experience: "3+ years",
+    summary:
+      "Supervise room attendants and laundry, hold the standard on inspections, and manage linen and amenity stock.",
+  },
+  {
+    id: "spa-therapist-kochi",
+    title: "Spa Therapist",
+    category: "Spa, Wellness & Recreation",
+    location: "Kochi, Kerala",
+    type: "Full time",
+    experience: "2+ years",
+    summary:
+      "Deliver Ayurvedic and contemporary treatments in a resort spa. Certification required.",
+  },
+];
+
+export const jobsPage = {
+  label: "Careers",
+  script: "Your next move",
+  title: ["Find Your Next Role", "In Hospitality"],
+  intro:
+    "We place permanent hospitality and culinary talent with hotels, resorts and fine-dining brands in India and abroad.",
+  image: "/images/jobs-banner.webp",
+  promise: {
+    label: "Our Promise",
+    script: "No fees. Ever.",
+    title: ["We Never Charge", "A Candidate"],
+    body: "Our fee is paid by the employer, never by you. If anyone asks you for money in our name at any stage of a placement, report it to us and we will act on it.",
+  },
+  steps: [
+    {
+      n: "01",
+      title: "Send Your CV",
+      body: "Email your CV with the role and location you are after. One page is plenty — we care about sections worked and covers handled.",
+    },
+    {
+      n: "02",
+      title: "A Real Conversation",
+      body: "We screen properly: a call about your experience, your notice period and what you actually want next.",
+    },
+    {
+      n: "03",
+      title: "Matched & Introduced",
+      body: "We put you in front of employers who fit, brief you before every interview, and tell you where you stand.",
+    },
+    {
+      n: "04",
+      title: "Offer & Onboarding",
+      body: "We handle the offer, documentation and, for overseas roles, the visa and mobilisation paperwork.",
+    },
+  ],
+  cta: {
+    title: ["Not Seeing", "Your Role?"],
+    body: "Send your CV anyway. We fill roles that never reach this page, and we keep good people on file.",
+  },
 };

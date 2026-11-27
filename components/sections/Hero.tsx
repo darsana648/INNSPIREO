@@ -66,12 +66,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href={hero.primaryCta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--solid"
-            >
+            <Link href={hero.primaryCta.href} className="btn btn--solid">
               <span>{hero.primaryCta.label}</span>
               <Arrow />
             </Link>
@@ -85,9 +80,7 @@ export default function Hero() {
 
       {/* letter-spaced strip across the base of the banner */}
       <Link
-        href={site.jobPortal}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={site.jobsPath}
         className="relative z-10 block border-t border-rule/20 bg-ground-deep/55 py-5 text-white/70 backdrop-blur-sm transition-colors duration-500 hover:text-gold"
         aria-label="Browse hospitality jobs"
       >

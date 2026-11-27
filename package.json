@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "clean": "node -e \"const{rmSync}=require('fs');for(const d of ['.next','.next-build'])rmSync(d,{recursive:true,force:true});console.log('cleared build cache')\"",
+    "images": "node scripts/generate-images.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",

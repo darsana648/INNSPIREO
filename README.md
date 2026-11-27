@@ -149,6 +149,39 @@ These need a decision or real data before launch:
    from the list, so they stay correct automatically. "Apply" opens a prefilled
    email — point it at an ATS when there is one.
 
+## Troubleshooting
+
+### `Cannot find module './883.js'` (or any `./<number>.js`)
+
+A stale build cache, not a code fault. `next dev` and `next build` write
+incompatible chunk layouts into `.next`; if both have run against it — or a
+`next start` server is still alive while you run `next dev` — webpack-runtime
+looks for a chunk id that no longer exists. A giveaway is `pages/_document.js`
+appearing in the require stack, since this is an App Router project and has no
+pages directory.
+
+Fix it in three steps, in this order:
+
+```bash
+# 1. stop EVERY running next process (a dev server keeps a stale module
+#    graph in memory, so deleting the cache alone will not fix it)
+#    Windows PowerShell:
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" |
+  Where-Object { $_.CommandLine -match 'next' } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+
+# 2. clear the cache
+npm run clean
+
+# 3. start fresh
+npm run dev
+```
+
+To avoid it entirely: don't run `next build` or `next start` while a dev
+server is up. If you must, send the build somewhere else —
+`NEXT_DIST_DIR=.next-build npx next build` — which `next.config.ts` supports
+for exactly this reason.
+
 ## Accessibility
 
 Skip link, labelled nav landmarks, `aria-current` on the active nav item,

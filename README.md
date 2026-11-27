@@ -85,23 +85,39 @@ and rasterised to WebP with `sharp`:
 node scripts/generate-images.mjs
 ```
 
-18 images, ~440 kB in total. They follow the same design language as the rest
-of the site — deep viridian ground, gold line work, arch motifs, fine grain —
-so the page reads as one piece.
+18 images, ~400 kB in total. They are rendered as **atmospheric photographs**
+rather than line drawings: warm light pools, backlit silhouettes,
+depth-of-field bokeh, rim-lit glassware and film grain, graded into the deep
+viridian and gold palette. The aim is a dim, premium restaurant interior.
 
-The hero and the careers banner are a **fine-dining room**: an arcade of
-arches with bottle shelving and banquette seating, a row of glowing pendants,
-and a fully dressed table in the foreground with place settings, glassware, a
-wine bottle, candles and flowers. The rest are a banquet-hall banner, an
-arched-window portrait with drapery and a sill still life, nine service
-emblems and five gallery motifs.
+How the look is built, in `generate-images.mjs`:
 
-Every frame is filled rather than sparse: corner brackets, concentric rings,
-diagonal hatching inside the arches and a diamond fleuron keep the composition
-from reading as empty. The script shares a library of drawing primitives
-(`arch`, `bottle`, `wineGlass`, `setting`, `pendant`, `candle`, `floral`,
-`shelf`, `hatch`, `corners`, `fleuron`), so editing a scene and re-running
-regenerates everything consistently.
+| Technique | What it does |
+|---|---|
+| `glow()` | radial light pools — pendants, candles, ambient warmth |
+| `blur()` | gaussian depth-of-field; back wall, drapes and foreground sit at different blur radii |
+| `bokeh()` | out-of-focus highlight discs, the signature of a dim interior shot |
+| `bodyFill()` | dark-to-lit gradient across a form, so objects have volume |
+| `finish()` | vignette plus film grain over every frame |
+
+Objects are lit, not outlined. Each glass, plate and bottle gets a solid body,
+a faint full edge and a **bright rim on the lit side only** — that asymmetry is
+what stops them reading as wireframe.
+
+The scenes: the hero and careers banner are a dining room and a chef's pass,
+both with arcaded bar walls, backlit bottle shelves and pendant light cones;
+plus a candlelit banquet table, a backlit arched window with a still life,
+nine service scenes (each a lit subject on a counter — concierge bell, ledger
+and lamp, toque, building site, rising chart, signage, storefronts, star
+plaque, festoon-lit marquee) and five close-up still lifes.
+
+Scenes are authored at full coordinates but rasterised from an SVG at 62%
+and upscaled. Everything is soft, so the detail loss is invisible and the
+blur filters render several times faster.
+
+Page overlays are tuned to these images: the hero and inner-page scrims are
+weighted left, where the type sits, so the room stays visible on the right
+instead of being flattened by a full-frame wash.
 
 The brand wordmark is likewise typographic, not an image — see
 [`components/ui/Logo.tsx`](components/ui/Logo.tsx), which sets the name in the

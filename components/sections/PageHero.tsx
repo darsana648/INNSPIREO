@@ -33,8 +33,8 @@ export default function PageHero({
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-ground-deep/80" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ground to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/92 via-ground-deep/60 to-ground-deep/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/40" />
       </div>
 
       <div className="shell relative z-10">

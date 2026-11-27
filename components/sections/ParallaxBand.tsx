@@ -17,7 +17,8 @@ export default function ParallaxBand() {
           sizes="100vw"
           className="scale-105 object-cover object-center"
         />
-        <div className="absolute inset-0 bg-ground-deep/80" />
+        <div className="absolute inset-0 bg-ground-deep/62" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground" />
       </div>
 
       <div className="shell relative z-10 text-center">

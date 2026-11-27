@@ -30,9 +30,13 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* layered scrim keeps the thin type legible */}
-        <div className="absolute inset-0 bg-ground-deep/75" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ground via-ground/35 to-ground/70" />
+        {/*
+          Scrim is weighted to the left, where the type sits, so the room
+          stays visible on the right instead of being flattened by a
+          full-frame wash.
+        */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/95 via-ground-deep/55 to-ground-deep/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/45" />
       </div>
 
       {/* content */}

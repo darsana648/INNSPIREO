@@ -77,62 +77,55 @@ public/images/        generated artwork (WebP)
 
 ## Imagery
 
-No photography and no client assets ship with this project. Every image is
-drawn from scratch by [`scripts/generate-images.mjs`](scripts/generate-images.mjs)
-and rasterised to WebP with `sharp`:
+Real hospitality photography from [Unsplash](https://unsplash.com), whose
+[licence](https://unsplash.com/license) grants free commercial use with no
+permission or attribution required. 22 images, ~3.5 MB.
 
 ```bash
-node scripts/generate-images.mjs
+npm run photos            # rebuild from cached originals
+npm run photos -- --force # re-download the originals
 ```
 
-18 images, ~400 kB in total. They are rendered as **atmospheric photographs**
-rather than line drawings: warm light pools, backlit silhouettes,
-depth-of-field bokeh, rim-lit glassware and film grain, graded into the deep
-viridian and gold palette. The aim is a dim, premium restaurant interior.
+[`scripts/fetch-photos.mjs`](scripts/fetch-photos.mjs) holds the manifest —
+one entry per slot with its photo id, output size, crop and a description.
+Each photo is cropped to its slot and graded: brightness 0.94, saturation
+0.88, and a soft-light wash of the brand green at 42%, so a page of them
+reads as one set rather than a stock grab bag. `preCrop` trims an original
+before the slot crop, used to keep another venue's signage out of frame.
 
-How the look is built, in `generate-images.mjs`:
+Originals cache in `.photo-cache/` (gitignored); only the processed WebP is
+committed, so a build never needs the network. Every slot is listed in
+[CREDITS.md](CREDITS.md) with a link back to the source photo, so any image
+can be traced or swapped.
 
-| Technique | What it does |
-|---|---|
-| `glow()` | radial light pools — pendants, candles, ambient warmth |
-| `blur()` | gaussian depth-of-field; back wall, drapes and foreground sit at different blur radii |
-| `bokeh()` | out-of-focus highlight discs, the signature of a dim interior shot |
-| `bodyFill()` | dark-to-lit gradient across a form, so objects have volume |
-| `finish()` | vignette plus film grain over every frame |
+Swapping in the client's own photography means replacing the file in
+`public/images` — or pointing the manifest entry elsewhere. No component
+changes.
 
-Objects are lit, not outlined. Each glass, plate and bottle gets a solid body,
-a faint full edge and a **bright rim on the lit side only** — that asymmetry is
-what stops them reading as wireframe.
+**The brand wordmark is typographic, not an image** — see
+[`components/ui/Logo.tsx`](components/ui/Logo.tsx).
 
-The scenes: the hero and careers banner are a dining room and a chef's pass,
-both with arcaded bar walls, backlit bottle shelves and pendant light cones;
-plus a candlelit banquet table, a backlit arched window with a still life,
-nine service scenes (each a lit subject on a counter — concierge bell, ledger
-and lamp, toque, building site, rising chart, signage, storefronts, star
-plaque, festoon-lit marquee) and five close-up still lifes.
+## Motion
 
-Scenes are authored at full coordinates but rasterised from an SVG at 62%
-and upscaled. Everything is soft, so the detail loss is invisible and the
-blur filters render several times faster.
+The reference theme leans on camera-like movement rather than UI animation,
+so the same vocabulary is used here:
 
-Page overlays are tuned to these images: the hero and inner-page scrims are
-weighted left, where the type sits, so the room stays visible on the right
-instead of being flattened by a full-frame wash.
+| Effect | Where | How |
+|---|---|---|
+| Ken Burns | hero and every page banner | 26s (38s on inner pages) scale-and-drift on the photo itself |
+| Scroll parallax | hero, full-width CTA band | [`Parallax`](components/ui/Parallax.tsx) writes `--parallax`; `.parallax-layer` consumes it as a translate |
+| Mask reveal | collage, tiles, gallery, recruitment, about portrait | image wipes up via `clip-path` while counter-scaling from 1.14 |
+| Fade-up | all text blocks | `.reveal`, staggered with `delay` |
+| Hover zoom | every image link | `.zoom`, 1.2s ease |
+| Marquee | hero footer strip, footer | seamless `-50%` translate |
+| Drift | testimonial quote marks | slow 9s float |
 
-The brand wordmark is likewise typographic, not an image — see
-[`components/ui/Logo.tsx`](components/ui/Logo.tsx), which sets the name in the
-site's own display face beside an arch glyph.
+`Parallax` only reads layout inside a `requestAnimationFrame`, and only while
+the element is on screen — an `IntersectionObserver` gates it, so scrolled-past
+sections cost nothing.
 
-**These are illustrations, not photographs.** For launch, swap in real photos
-of the properties, teams and events (or licensed stock). Each one is a single
-path change in `lib/site.ts`; the real logo replaces `Logo.tsx` with an
-`<Image>`.
-
-### Editing content
-
-Everything readable lives in [`lib/site.ts`](lib/site.ts) — nav, services,
-FAQs, contact details, stats, testimonials. Components only render it, so copy
-changes never touch JSX.
+Everything above is disabled under `prefers-reduced-motion: reduce`, including
+the Ken Burns push, parallax translate, clip-path wipe and drift.
 
 ## Known gaps
 
@@ -157,9 +150,13 @@ These need a decision or real data before launch:
    `info@innspireo.com`, and the jobs subdomain lists a different phone,
    email and address. This build uses `info@innspireo.com` and
    `+91 94474 97186`. Confirm which are current.
-7. **Imagery is illustration, not photography** — see the section above.
-   Real photos and the real logo should replace it before launch.
-8. **The twelve vacancies on `/jobs` are samples** (`jobs` in `lib/site.ts`).
+7. **Photography is licensed stock, not the client's own.** It is correctly
+   licensed for commercial use, but swapping in real photos of their
+   properties, teams and events would be stronger. See [CREDITS.md](CREDITS.md).
+8. **The team card image is a kitchen scene, not a portrait of Biju Mohamed.**
+   Using a stock face for a named person would misrepresent them. Replace with
+   a real portrait.
+9. **The twelve vacancies on `/jobs` are samples** (`jobs` in `lib/site.ts`).
    Replace them with real openings, or wire the page to whatever system the
    team keeps them in. Category counts and the page's four figures are derived
    from the list, so they stay correct automatically. "Apply" opens a prefilled

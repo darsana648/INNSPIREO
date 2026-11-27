@@ -24,19 +24,32 @@ export default function AboutPage() {
         script={aboutPage.script}
         title={aboutPage.title}
         intro={aboutPage.intro[0]}
-        image="/images/banner-wide.webp"
+        image="/images/about-banner.webp"
         crumb="About Us"
       />
 
       {/* key services ----------------------------------------------- */}
       <section className="py-24 md:py-32">
         <div className="shell grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
-          <SectionHeading
-            kicker="Key Services & Reasons"
-            script="What we do"
-            title={["Everything You Need", "Under One Roof"]}
-            className="md:sticky md:top-32 md:self-start"
-          />
+          <div className="md:sticky md:top-32 md:self-start">
+            <SectionHeading
+              kicker="Key Services & Reasons"
+              script="What we do"
+              title={["Everything You Need", "Under One Roof"]}
+            />
+            <Reveal variant="mask" delay={200} className="mt-10">
+              <div className="zoom relative aspect-3/4 w-full">
+                <Image
+                  src={aboutPage.portrait}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 40vw, 92vw"
+                  className="object-cover"
+                />
+                <span className="pointer-events-none absolute inset-4 border border-white/20" />
+              </div>
+            </Reveal>
+          </div>
 
           <ol className="divide-y divide-rule/15 border-y border-rule/15">
             {aboutPage.keyServices.map((s, i) => (

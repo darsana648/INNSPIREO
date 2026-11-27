@@ -25,7 +25,7 @@ export default function GalleryStrip() {
 
       <div className="grid grid-cols-2 gap-1 md:grid-cols-5">
         {gallery.map((src, i) => (
-          <Reveal key={src} delay={i * 90}>
+          <Reveal key={src} delay={i * 90} variant="mask">
             <a
               href={instagram?.href ?? "#"}
               target="_blank"

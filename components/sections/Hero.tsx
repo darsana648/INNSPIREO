@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { hero, site } from "@/lib/site";
 import Arrow from "@/components/ui/Arrow";
 import Marquee from "@/components/ui/Marquee";
+import Parallax from "@/components/ui/Parallax";
 
 export default function Hero() {
   const [i, setI] = useState(0);
@@ -20,24 +21,27 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-screen flex-col justify-end overflow-hidden">
-      {/* backdrop */}
-      <div className="absolute inset-0">
-        <Image
-          src={hero.image}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        {/*
-          Scrim is weighted to the left, where the type sits, so the room
-          stays visible on the right instead of being flattened by a
-          full-frame wash.
-        */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/95 via-ground-deep/55 to-ground-deep/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/45" />
-      </div>
+      {/* backdrop — parallax wrapper, ken-burns push on the photograph itself */}
+      <Parallax distance={80} className="absolute inset-0 overflow-hidden">
+        <div className="parallax-layer absolute inset-x-0 -top-24 -bottom-24">
+          <Image
+            src={hero.image}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="ken-burns object-cover object-center"
+          />
+        </div>
+      </Parallax>
+
+      {/*
+        Scrim is weighted to the left, where the type sits, so the room
+        stays visible on the right instead of being flattened by a
+        full-frame wash.
+      */}
+      <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/95 via-ground-deep/60 to-ground-deep/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/50" />
 
       {/* content */}
       <div className="shell relative z-10 pt-40 pb-14 md:pt-48">

@@ -365,6 +365,7 @@ export const aboutPage = {
   intro: [
     "We are partners in sustainable hospitality growth. Based in Kochi, we serve clients locally and globally with nearly three decades of expertise — from boutique cafes to full-service hotels and large-scale events.",
   ],
+  portrait: "/images/portrait-arch.webp",
   keyServices: [
     "Franchise, Management & Leasing Models",
     "Event Management & Catering Services",
@@ -393,7 +394,9 @@ export const aboutPage = {
         name: "Biju Mohamed",
         role: "Director of Hospitality — Culinary & F&B Operations",
         bio: "Thirty years of experience in culinary and F&B operations across India and the Middle East.",
-        image: "/images/portrait-arch.webp",
+        // NOTE: a kitchen scene, not a photograph of this person. Replace with
+        // a real portrait before launch.
+        image: "/images/team-kitchen.webp",
       },
     ],
   },

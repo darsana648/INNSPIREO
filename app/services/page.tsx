@@ -21,7 +21,7 @@ export default function ServicesPage() {
         script={servicesPage.script}
         title={servicesPage.title}
         intro={servicesPage.intro}
-        image="/images/svc-projects.webp"
+        image="/images/services-banner.webp"
         crumb="Our Services"
       />
       <ServicesList showIntro={false} />

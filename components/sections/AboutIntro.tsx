@@ -16,23 +16,22 @@ export default function AboutIntro() {
         {/* offset collage */}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {about.collage.map((src, i) => (
-            <Reveal
-              key={src}
-              delay={i * 120}
-              // alternate vertical offset so the row reads as a collage
-              className={i % 2 === 1 ? "md:translate-y-10" : ""}
-            >
-              <div className="zoom relative aspect-3/4 w-full">
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 24vw, 46vw"
-                  className="object-cover"
-                />
-                <span className="pointer-events-none absolute inset-0 border border-white/10" />
-              </div>
-            </Reveal>
+            // offset lives on a wrapper: .reveal--mask owns `transform` on its
+            // own element, so a translate utility there would fight it
+            <div key={src} className={i % 2 === 1 ? "md:translate-y-10" : ""}>
+              <Reveal delay={i * 120} variant="mask">
+                <div className="zoom relative aspect-3/4 w-full">
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 24vw, 46vw"
+                    className="object-cover"
+                  />
+                  <span className="pointer-events-none absolute inset-0 border border-white/10" />
+                </div>
+              </Reveal>
+            </div>
           ))}
         </div>
 

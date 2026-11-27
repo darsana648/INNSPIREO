@@ -1,4 +1,3 @@
-import Image from "next/image";
 
 import { testimonials, testimonialsIntro } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
@@ -19,19 +18,12 @@ export default function Testimonials() {
           {testimonials.map((t, i) => (
             <Reveal key={t.name + t.role} delay={i * 140}>
               <figure className="flex h-full flex-col items-center text-center">
-                {/* arch-topped portrait */}
-                <div className="relative size-24 overflow-hidden rounded-t-full border border-rule/35">
-                  <Image
-                    src={t.image}
-                    alt=""
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </div>
-
+                {/*
+                  No avatar: these quotes are attributed by role, not by
+                  person, and a stock face would imply someone real.
+                */}
                 <span
-                  className="mt-6 font-display text-5xl leading-none text-gold"
+                  className="drift font-display text-7xl leading-none text-gold"
                   aria-hidden="true"
                 >
                   &ldquo;

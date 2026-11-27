@@ -8,6 +8,11 @@ type RevealProps = {
   delay?: number;
   className?: string;
   as?: ElementType;
+  /**
+   * "up"   — fade and rise (default, for text)
+   * "mask" — wipe upward with the image counter-scaling (for photography)
+   */
+  variant?: "up" | "mask";
 };
 
 /**
@@ -19,6 +24,7 @@ export default function Reveal({
   delay = 0,
   className = "",
   as: Tag = "div",
+  variant = "up",
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
@@ -55,7 +61,9 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${shown ? "is-in" : ""} ${className}`}
+      className={`reveal ${variant === "mask" ? "reveal--mask" : ""} ${
+        shown ? "is-in" : ""
+      } ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

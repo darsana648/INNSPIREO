@@ -11,7 +11,7 @@ export default function Recruitment() {
   return (
     <section className="py-24 md:py-32">
       <div className="shell grid items-center gap-14 md:grid-cols-2 md:gap-20">
-        <Reveal className="relative">
+        <Reveal variant="mask" className="relative">
           <div className="zoom relative aspect-4/5 w-full">
             <Image
               src={recruitment.image}

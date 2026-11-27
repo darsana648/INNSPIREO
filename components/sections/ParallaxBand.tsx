@@ -3,23 +3,26 @@ import Link from "next/link";
 
 import { cta } from "@/lib/site";
 import Arrow from "@/components/ui/Arrow";
+import Parallax from "@/components/ui/Parallax";
 import Reveal from "@/components/ui/Reveal";
 
 /** Full-width image band with an overlaid statement, as in the reference theme. */
 export default function ParallaxBand() {
   return (
     <section className="relative flex min-h-[70vh] items-center overflow-hidden py-28">
-      <div className="absolute inset-0">
-        <Image
-          src={cta.image}
-          alt=""
-          fill
-          sizes="100vw"
-          className="scale-105 object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-ground-deep/62" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground" />
-      </div>
+      <Parallax distance={110} className="absolute inset-0 overflow-hidden">
+        <div className="parallax-layer absolute inset-x-0 -top-28 -bottom-28">
+          <Image
+            src={cta.image}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+      </Parallax>
+      <div className="absolute inset-0 bg-ground-deep/68" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground" />
 
       <div className="shell relative z-10 text-center">
         <Reveal>

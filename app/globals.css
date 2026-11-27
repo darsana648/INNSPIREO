@@ -315,6 +315,72 @@
     }
   }
 
+
+  /* ---------------------------------------- motion: ken burns */
+  /* Slow, continuous push on banner photography. */
+  @keyframes ken-burns {
+    0% {
+      transform: scale(1.05) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.16) translate3d(-1.4%, -1.2%, 0);
+    }
+  }
+
+  .ken-burns {
+    animation: ken-burns 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .ken-burns--slow {
+    animation-duration: 38s;
+  }
+
+  /* ------------------------------------ motion: scroll parallax */
+  /* Parallax sets --parallax in px; the inner layer consumes it. */
+  .parallax-layer {
+    transform: translate3d(0, var(--parallax, 0px), 0);
+    will-change: transform;
+  }
+
+  /* --------------------------------------- motion: mask reveal */
+  /* Image wipes up into place instead of only fading. */
+  .reveal--mask {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.15s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+
+  .reveal--mask.is-in {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* inner image counter-scales, so the wipe feels like a camera move */
+  .reveal--mask img {
+    transform: scale(1.14);
+    transition: transform 1.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+
+  .reveal--mask.is-in img {
+    transform: scale(1);
+  }
+
+  /* --------------------------------------- motion: slow drift */
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -12px, 0);
+    }
+  }
+
+  .drift {
+    animation: drift 9s ease-in-out infinite;
+  }
+
   .vertical-text {
     writing-mode: vertical-rl;
     text-orientation: mixed;
@@ -338,8 +404,24 @@
       transform: none;
     }
 
-    .marquee-track {
-      animation: none;
+    .marquee-track,
+    .ken-burns,
+    .drift {
+      animation: none !important;
+    }
+
+    .parallax-layer {
+      transform: none !important;
+    }
+
+    .reveal--mask,
+    .reveal--mask.is-in {
+      clip-path: none;
+    }
+
+    .reveal--mask img,
+    .reveal--mask.is-in img {
+      transform: none;
     }
   }
 }

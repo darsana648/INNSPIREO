@@ -24,17 +24,17 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative flex min-h-[70vh] items-end overflow-hidden pt-40 pb-20">
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 overflow-hidden">
         <Image
           src={image}
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="ken-burns ken-burns--slow object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/92 via-ground-deep/60 to-ground-deep/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/92 via-ground-deep/62 to-ground-deep/32" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/45" />
       </div>
 
       <div className="shell relative z-10">

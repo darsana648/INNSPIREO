@@ -11,7 +11,7 @@ export default function Tiles() {
     <section className="pb-24 md:pb-32">
       <div className="shell grid gap-5 md:grid-cols-3">
         {tiles.map((tile, i) => (
-          <Reveal key={tile.title} delay={i * 130}>
+          <Reveal key={tile.title} delay={i * 130} variant="mask">
             <Link
               href={tile.href}
               className="group zoom relative block aspect-4/5 w-full overflow-hidden"

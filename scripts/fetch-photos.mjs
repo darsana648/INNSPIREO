@@ -40,12 +40,12 @@ const FORCE = process.argv.includes("--force");
 const PHOTOS = [
   // --- banners ---------------------------------------------------------
   {
-    slot: "hero",
-    id: "photo-1538334421852-687c439c92f4",
+    slot: "hero-dining",
+    id: "photo-1543007630-9710e4a00a20",
     w: 3200,
     h: 1800,
     quality: 92,
-    what: "Warm dining room, filament pendants and copper, bar beyond",
+    what: "Bar and dining room under rows of warm filament bulbs",
     pos: "centre",
   },
   {
@@ -183,7 +183,7 @@ const PHOTOS = [
 
   // --- gallery squares -------------------------------------------------
   {
-    slot: "g-glass",
+    slot: "gallery-cocktail",
     id: "photo-1470337458703-46ad1756a187",
     w: 900,
     h: 900,
@@ -191,7 +191,7 @@ const PHOTOS = [
     pos: "centre",
   },
   {
-    slot: "g-cup",
+    slot: "gallery-coffee",
     id: "photo-1504753793650-d4a2b783c15e",
     w: 900,
     h: 900,
@@ -199,7 +199,7 @@ const PHOTOS = [
     pos: "centre",
   },
   {
-    slot: "g-setting",
+    slot: "gallery-salmon",
     id: "photo-1467003909585-2f8a72700288",
     w: 900,
     h: 900,
@@ -207,15 +207,15 @@ const PHOTOS = [
     pos: "centre",
   },
   {
-    slot: "g-arch",
-    id: "photo-1514933651103-005eec06c04b",
+    slot: "gallery-dessert",
+    id: "photo-1565958011703-44f9829ba187",
     w: 900,
     h: 900,
-    what: "Back bar lined with bottles",
+    what: "Layered raspberry cake, plated",
     pos: "centre",
   },
   {
-    slot: "g-cloche",
+    slot: "gallery-prawns",
     id: "photo-1559847844-5315695dadae",
     w: 900,
     h: 900,

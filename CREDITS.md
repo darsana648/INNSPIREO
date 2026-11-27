@@ -10,7 +10,7 @@ Regenerate with `npm run photos`. Originals are cached in `.photo-cache/`
 
 | Slot | Subject | Unsplash photo |
 |---|---|---|
-| `hero.webp` | Warm dining room, filament pendants and copper, bar beyond | [photo-1538334421852-687c439c92f4](https://unsplash.com/photos/1538334421852-687c439c92f4) |
+| `hero-dining.webp` | Bar and dining room under rows of warm filament bulbs | [photo-1543007630-9710e4a00a20](https://unsplash.com/photos/1543007630-9710e4a00a20) |
 | `banner-wide.webp` | Plated course being served at a candlelit table | [photo-1414235077428-338989a2e8c0](https://unsplash.com/photos/1414235077428-338989a2e8c0) |
 | `about-banner.webp` | Low-lit dining room with warm table lamps | [photo-1578474846511-04ba529f0b88](https://unsplash.com/photos/1578474846511-04ba529f0b88) |
 | `services-banner.webp` | Dining room under woven pendant lights | [photo-1590846406792-0adc7f938f1d](https://unsplash.com/photos/1590846406792-0adc7f938f1d) |
@@ -27,10 +27,10 @@ Regenerate with `npm run photos`. Originals are cached in `.photo-cache/`
 | `svc-franchise.webp` | Resort pool and pavilion at dusk | [photo-1566073771259-6a8506099945](https://unsplash.com/photos/1566073771259-6a8506099945) |
 | `svc-rating.webp` | Hotel suite with warm accents | [photo-1540518614846-7eded433c457](https://unsplash.com/photos/1540518614846-7eded433c457) |
 | `svc-events.webp` | Long table of guests mid-meal | [photo-1528605248644-14dd04022da1](https://unsplash.com/photos/1528605248644-14dd04022da1) |
-| `g-glass.webp` | Cocktail poured over ice | [photo-1470337458703-46ad1756a187](https://unsplash.com/photos/1470337458703-46ad1756a187) |
-| `g-cup.webp` | Iced coffee against warm bokeh | [photo-1504753793650-d4a2b783c15e](https://unsplash.com/photos/1504753793650-d4a2b783c15e) |
-| `g-setting.webp` | Fine-dining plate of salmon | [photo-1467003909585-2f8a72700288](https://unsplash.com/photos/1467003909585-2f8a72700288) |
-| `g-arch.webp` | Back bar lined with bottles | [photo-1514933651103-005eec06c04b](https://unsplash.com/photos/1514933651103-005eec06c04b) |
-| `g-cloche.webp` | Prawn dish served in a bowl | [photo-1559847844-5315695dadae](https://unsplash.com/photos/1559847844-5315695dadae) |
+| `gallery-cocktail.webp` | Cocktail poured over ice | [photo-1470337458703-46ad1756a187](https://unsplash.com/photos/1470337458703-46ad1756a187) |
+| `gallery-coffee.webp` | Iced coffee against warm bokeh | [photo-1504753793650-d4a2b783c15e](https://unsplash.com/photos/1504753793650-d4a2b783c15e) |
+| `gallery-salmon.webp` | Fine-dining plate of salmon | [photo-1467003909585-2f8a72700288](https://unsplash.com/photos/1467003909585-2f8a72700288) |
+| `gallery-dessert.webp` | Layered raspberry cake, plated | [photo-1565958011703-44f9829ba187](https://unsplash.com/photos/1565958011703-44f9829ba187) |
+| `gallery-prawns.webp` | Prawn dish served in a bowl | [photo-1559847844-5315695dadae](https://unsplash.com/photos/1559847844-5315695dadae) |
 
 21 distinct photographs across 22 slots.

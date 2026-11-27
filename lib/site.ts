@@ -70,7 +70,7 @@ export const hero = {
   title: ["We Build", "Exceptional", "Hospitality"],
   subtitle: "Explore the full spectrum of hospitality transformation.",
   lead: "We build exceptional hospitality experiences through",
-  image: "/images/hero.webp",
+  image: "/images/hero-dining.webp",
   marquee: "hospitality management",
   rotating: [
     "World-Class Recruitment",
@@ -114,10 +114,10 @@ export const about = {
   ],
   cta: { label: "Read More", href: "/about" },
   collage: [
-    "/images/g-glass.webp",
-    "/images/g-cup.webp",
-    "/images/g-setting.webp",
-    "/images/g-arch.webp",
+    "/images/gallery-cocktail.webp",
+    "/images/gallery-coffee.webp",
+    "/images/gallery-salmon.webp",
+    "/images/gallery-dessert.webp",
   ],
   portrait: "/images/portrait-arch.webp",
 };
@@ -215,7 +215,7 @@ export const services: Service[] = [
     title: "Hotels & Restaurants",
     tagline: "Our Own Table",
     body: "Our own branded chain of hotels, restaurants and signature cafes — we run what we recommend.",
-    image: "/images/g-arch.webp",
+    image: "/images/gallery-dessert.webp",
   },
 ];
 
@@ -309,21 +309,21 @@ export const testimonials = [
       "They rebuilt our kitchen brigade in six weeks and the floor has never run smoother. The training stuck because they ran it on our floor, with our team.",
     name: "Hotel General Manager",
     role: "Boutique Hotel, Kochi",
-    image: "/images/g-glass.webp",
+    image: "/images/gallery-cocktail.webp",
   },
   {
     quote:
       "We went from a loss-making restaurant to a profitable one in two quarters. The audit was blunt, the plan was practical, and they stayed until the numbers moved.",
     name: "Managing Partner",
     role: "Fine Dining, Kerala",
-    image: "/images/g-cup.webp",
+    image: "/images/gallery-coffee.webp",
   },
   {
     quote:
       "From feasibility to grand opening they handled every detail of our cafe launch. SOPs, menu costing, hiring — all of it in one place.",
     name: "Founder",
     role: "Specialty Cafe, Ernakulam",
-    image: "/images/g-setting.webp",
+    image: "/images/gallery-salmon.webp",
   },
 ];
 
@@ -336,11 +336,11 @@ export const testimonialsIntro = {
 /* --------------------------------------------------------------- gallery */
 
 export const gallery = [
-  "/images/g-glass.webp",
-  "/images/g-cup.webp",
-  "/images/g-setting.webp",
-  "/images/g-arch.webp",
-  "/images/g-cloche.webp",
+  "/images/gallery-cocktail.webp",
+  "/images/gallery-coffee.webp",
+  "/images/gallery-salmon.webp",
+  "/images/gallery-dessert.webp",
+  "/images/gallery-prawns.webp",
 ];
 
 /* ------------------------------------------------------------------- cta */

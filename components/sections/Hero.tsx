@@ -48,10 +48,13 @@ export default function Hero() {
         <div className="max-w-4xl">
           <span className="script block">{hero.script}</span>
 
+          {/* each line rises out of its own clipped track, staggered */}
           <h1 className="mt-4">
             {hero.title.map((line, idx) => (
-              <span key={line} className="block">
-                {idx === 1 ? <span className="text-rule">{line}</span> : line}
+              <span key={line} className="line-track">
+                <span style={{ animationDelay: `${120 + idx * 130}ms` }}>
+                  {idx === 1 ? <span className="text-rule">{line}</span> : line}
+                </span>
               </span>
             ))}
           </h1>
@@ -83,6 +86,19 @@ export default function Hero() {
               <Arrow />
             </Link>
           </div>
+        </div>
+
+        {/* scroll cue */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-10 bottom-14 hidden flex-col items-center gap-4 lg:flex"
+        >
+          <span className="vertical-text text-[0.6rem] tracking-[0.34em] text-body/60 uppercase">
+            Scroll
+          </span>
+          <span className="block h-16 w-px overflow-hidden bg-rule/20">
+            <span className="cue-line block h-full w-full bg-gold" />
+          </span>
         </div>
       </div>
 

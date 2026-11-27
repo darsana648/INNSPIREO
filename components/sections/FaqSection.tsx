@@ -5,7 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function FaqSection() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-20 md:py-28">
       <div className="shell grid gap-14 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
         <SectionHeading
           kicker={faqIntro.label}

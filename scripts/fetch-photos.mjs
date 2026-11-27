@@ -42,8 +42,9 @@ const PHOTOS = [
   {
     slot: "hero",
     id: "photo-1538334421852-687c439c92f4",
-    w: 2400,
-    h: 1350,
+    w: 3200,
+    h: 1800,
+    quality: 92,
     what: "Warm dining room, filament pendants and copper, bar beyond",
     pos: "centre",
   },
@@ -239,7 +240,7 @@ async function original(id) {
   const file = join(CACHE, `${id}.jpg`);
   if (!FORCE && (await exists(file))) return readFile(file);
 
-  const url = `https://images.unsplash.com/${id}?w=2600&q=85&fm=jpg&fit=max`;
+  const url = `https://images.unsplash.com/${id}?w=3400&q=90&fm=jpg&fit=max`;
   const res = await fetch(url, { headers: { "User-Agent": "site-build/1.0" } });
   if (!res.ok) throw new Error(`${id}: HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
@@ -277,7 +278,7 @@ async function render(buf, p) {
     .modulate({ brightness: 1.03, saturation: 1.06 })
     .gamma(1.02)
     .sharpen({ sigma: 0.6 })
-    .webp({ quality: 84, effort: 5 })
+    .webp({ quality: p.quality ?? 84, effort: 5 })
     .toBuffer();
 }
 

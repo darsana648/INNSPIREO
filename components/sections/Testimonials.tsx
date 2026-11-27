@@ -5,7 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function Testimonials() {
   return (
-    <section className="bg-ground-deep py-24 md:py-32">
+    <section className="bg-ground-deep py-20 md:py-28">
       <div className="shell">
         <SectionHeading
           kicker={testimonialsIntro.label}

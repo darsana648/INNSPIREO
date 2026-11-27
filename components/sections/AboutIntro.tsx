@@ -11,7 +11,7 @@ import Reveal from "@/components/ui/Reveal";
  */
 export default function AboutIntro() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-20 md:py-24">
       <div className="shell">
         {/* offset collage */}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
@@ -36,7 +36,7 @@ export default function AboutIntro() {
         </div>
 
         {/* display statement */}
-        <Reveal className="mt-24 md:mt-36">
+        <Reveal className="mt-16 md:mt-20">
           <p className="mx-auto max-w-4xl text-center font-display text-3xl leading-[1.3] font-light text-white md:text-[2.9rem]">
             Innspireo is for every owner who measures hospitality by the moments
             guests remember — and the numbers that follow.
@@ -48,7 +48,7 @@ export default function AboutIntro() {
         </Reveal>
 
         {/* two-column copy block */}
-        <div className="mt-24 grid gap-14 md:mt-32 md:grid-cols-2 md:gap-20">
+        <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-20">
           <Reveal>
             <span className="kicker">{about.label}</span>
             <h2 className="mt-6">

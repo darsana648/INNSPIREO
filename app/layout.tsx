@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import { site } from "@/lib/site";
 
 /* The reference theme's font trio. */
@@ -56,6 +57,15 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        {/*
+          Reveals hide their content until JavaScript observes them. Without
+          JS that would leave empty sections, so force everything visible.
+        */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important;clip-path:none!important}.reveal img{transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body
         className={`${jost.variable} ${cormorant.variable} ${script.variable} antialiased`}
       >
@@ -66,6 +76,7 @@ export default function RootLayout({
           Skip to content
         </a>
 
+        <ScrollProgress />
         <Header />
         <main id="content">{children}</main>
         <Footer />

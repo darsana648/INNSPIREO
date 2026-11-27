@@ -16,8 +16,18 @@ type RevealProps = {
 };
 
 /**
- * Fade-up on scroll, matching the reference theme's entrance animation.
- * Reveals once, then stops observing.
+ * Entrance animation on scroll. Reveals once, then stops observing.
+ *
+ * Reliability matters more than the effect here: a reveal that never fires
+ * leaves a hole in the page, because the hidden state is genuinely invisible.
+ * So this
+ *   - triggers on `threshold: 0` rather than a fraction of the element, which
+ *     a tall block may never reach cleanly,
+ *   - shows anything already at or near the fold on mount, without waiting
+ *     for a scroll event,
+ *   - and falls back to visible whenever the observer is unavailable.
+ *
+ * A <noscript> rule in the layout covers the no-JavaScript case.
  */
 export default function Reveal({
   children,
@@ -33,11 +43,17 @@ export default function Reveal({
     const node = ref.current;
     if (!node) return;
 
-    // No IntersectionObserver (or reduced motion): show immediately.
     if (
       typeof IntersectionObserver === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
+      setShown(true);
+      return;
+    }
+
+    // Already on screen when we mounted — show it now rather than waiting.
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
       setShown(true);
       return;
     }
@@ -51,7 +67,9 @@ export default function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      // any pixel crossing into the viewport, minus a small bottom inset so
+      // the animation starts just after the element appears
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
 
     observer.observe(node);

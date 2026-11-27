@@ -20,7 +20,7 @@ export default function ServicesList({
   const list = limit ? services.slice(0, limit) : services;
 
   return (
-    <section className="bg-ground-deep py-24 md:py-32">
+    <section className="bg-ground-deep py-20 md:py-28">
       <div className="shell">
         {showIntro ? (
           <div className="grid gap-12 md:grid-cols-2 md:gap-20">
@@ -40,7 +40,7 @@ export default function ServicesList({
         <div className={`${showIntro ? "mt-20 md:mt-28" : ""} grid gap-x-20 md:grid-cols-2`}>
           {list.map((s, i) => (
             <Reveal key={s.n} delay={(i % 2) * 110}>
-              <article className="group flex gap-6 border-b border-rule/15 py-8">
+              <article className="group sheen relative flex gap-6 overflow-hidden border-b border-rule/15 py-8">
                 {/* thumbnail keeps the list visual rather than a wall of text */}
                 <div className="zoom relative hidden h-[132px] w-[104px] shrink-0 sm:block">
                   <Image

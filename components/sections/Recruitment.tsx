@@ -9,7 +9,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 /** Split image / copy block with a vertical label down the image edge. */
 export default function Recruitment() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-20 md:py-28">
       <div className="shell grid items-center gap-14 md:grid-cols-2 md:gap-20">
         <Reveal variant="mask" className="relative">
           <div className="zoom relative aspect-4/5 w-full">

@@ -28,8 +28,6 @@ const OUT = join(ROOT, "public", "images");
 const CACHE = join(ROOT, ".photo-cache");
 const FORCE = process.argv.includes("--force");
 
-const BRAND = { r: 16, g: 43, b: 42 }; // --color-ground
-
 /* ------------------------------------------------------------- manifest */
 
 /**
@@ -43,10 +41,10 @@ const PHOTOS = [
   // --- banners ---------------------------------------------------------
   {
     slot: "hero",
-    id: "photo-1517248135467-4c7edcad34c4",
+    id: "photo-1538334421852-687c439c92f4",
     w: 2400,
     h: 1350,
-    what: "Dark modern dining room, brass screens and low light",
+    what: "Warm dining room, filament pendants and copper, bar beyond",
     pos: "centre",
   },
   {
@@ -59,26 +57,26 @@ const PHOTOS = [
   },
   {
     slot: "about-banner",
-    id: "photo-1550966871-3ed3cdb5ed0c",
+    id: "photo-1578474846511-04ba529f0b88",
     w: 1920,
     h: 1080,
-    what: "Formal dining room laid for service",
+    what: "Low-lit dining room with warm table lamps",
     pos: "centre",
   },
   {
     slot: "services-banner",
-    id: "photo-1552566626-52f8b828add9",
+    id: "photo-1590846406792-0adc7f938f1d",
     w: 1920,
     h: 1080,
-    what: "Restaurant interior seen across the room",
+    what: "Dining room under woven pendant lights",
     pos: "centre",
   },
   {
     slot: "contact-banner",
-    id: "photo-1555396273-367ea4eb4db5",
+    id: "photo-1554118811-1e0d58224f24",
     w: 1920,
     h: 1080,
-    what: "Cafe interior with planting and daylight",
+    what: "Cafe interior with planting and warm wood",
     pos: "centre",
   },
   {
@@ -135,28 +133,26 @@ const PHOTOS = [
   },
   {
     slot: "svc-projects",
-    id: "photo-1571896349842-33c89424de2d",
+    id: "photo-1579027989536-b7b1f875659b",
     w: 1000,
     h: 1250,
-    what: "New resort property at the waterside",
+    what: "Restaurant frontage lit at dusk",
     pos: "centre",
   },
   {
     slot: "svc-turnaround",
-    id: "photo-1572116469696-31de0f17cc34",
+    id: "photo-1552566626-52f8b828add9",
     w: 1000,
     h: 1250,
-    what: "Back bar under warm filament bulbs",
+    what: "Restaurant interior across the room",
     pos: "centre",
-    // the right of this frame carries another venue's neon sign
-    preCrop: { left: 0, width: 0.66 },
   },
   {
     slot: "svc-marketing",
-    id: "photo-1600891964599-f61ba0e24092",
+    id: "photo-1493770348161-369560ae357d",
     w: 1000,
     h: 1250,
-    what: "Table spread shot from above",
+    what: "Brunch spread shot from above",
     pos: "centre",
   },
   {
@@ -169,18 +165,18 @@ const PHOTOS = [
   },
   {
     slot: "svc-rating",
-    id: "photo-1590490360182-c33d57733427",
+    id: "photo-1540518614846-7eded433c457",
     w: 1000,
     h: 1250,
-    what: "Hotel suite interior",
+    what: "Hotel suite with warm accents",
     pos: "centre",
   },
   {
     slot: "svc-events",
-    id: "photo-1498837167922-ddd27525d352",
+    id: "photo-1528605248644-14dd04022da1",
     w: 1000,
     h: 1250,
-    what: "Catering spread laid out in bowls",
+    what: "Long table of guests mid-meal",
     pos: "centre",
   },
 
@@ -195,18 +191,18 @@ const PHOTOS = [
   },
   {
     slot: "g-cup",
-    id: "photo-1484723091739-30a097e8f929",
+    id: "photo-1504753793650-d4a2b783c15e",
     w: 900,
     h: 900,
-    what: "Dessert plated with fruit",
+    what: "Iced coffee against warm bokeh",
     pos: "centre",
   },
   {
     slot: "g-setting",
-    id: "photo-1504674900247-0877df9cc836",
+    id: "photo-1467003909585-2f8a72700288",
     w: 900,
     h: 900,
-    what: "Plated courses shot from above",
+    what: "Fine-dining plate of salmon",
     pos: "centre",
   },
   {
@@ -219,10 +215,10 @@ const PHOTOS = [
   },
   {
     slot: "g-cloche",
-    id: "photo-1540189549336-e6e99c3679fe",
+    id: "photo-1559847844-5315695dadae",
     w: 900,
     h: 900,
-    what: "Salad plated on dark china",
+    what: "Prawn dish served in a bowl",
     pos: "centre",
   },
 ];
@@ -273,26 +269,15 @@ async function render(buf, p) {
       .toBuffer();
   }
 
-  const base = await sharp(src)
+  // Grade is deliberately light. These should read as real photographs, so
+  // there is no colour wash over them — just a touch more life, and a small
+  // warm lift that sits well beside the gold accents.
+  return sharp(src)
     .resize(p.w, p.h, { fit: "cover", position: p.pos ?? "centre" })
-    .modulate({ brightness: 0.94, saturation: 0.88 })
-    .toColourspace("srgb")
-    .toBuffer();
-
-  const wash = await sharp({
-    create: {
-      width: p.w,
-      height: p.h,
-      channels: 4,
-      background: { ...BRAND, alpha: 0.42 },
-    },
-  })
-    .png()
-    .toBuffer();
-
-  return sharp(base)
-    .composite([{ input: wash, blend: "soft-light" }])
-    .webp({ quality: 82, effort: 5 })
+    .modulate({ brightness: 1.03, saturation: 1.06 })
+    .gamma(1.02)
+    .sharpen({ sigma: 0.6 })
+    .webp({ quality: 84, effort: 5 })
     .toBuffer();
 }
 

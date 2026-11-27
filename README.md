@@ -88,10 +88,17 @@ npm run photos -- --force # re-download the originals
 
 [`scripts/fetch-photos.mjs`](scripts/fetch-photos.mjs) holds the manifest —
 one entry per slot with its photo id, output size, crop and a description.
-Each photo is cropped to its slot and graded: brightness 0.94, saturation
-0.88, and a soft-light wash of the brand green at 42%, so a page of them
-reads as one set rather than a stock grab bag. `preCrop` trims an original
-before the slot crop, used to keep another venue's signage out of frame.
+
+The grade is deliberately light, so these read as real photographs:
+brightness 1.03, saturation 1.06, gamma 1.02 and a gentle sharpen. **No
+colour wash.** An earlier pass laid 42% of the brand green over everything;
+it unified them but made every frame look dull and artificial, which is the
+opposite of the point. Warm interiors already sit well beside the gold
+accents, and the section scrims do the tying-together.
+
+Selection favours warm, inviting rooms — filament pendants, timber, copper,
+candlelight — over cold or blue-toned frames. `preCrop` trims an original
+before the slot crop; it keeps another venue's signage out of shot.
 
 Originals cache in `.photo-cache/` (gitignored); only the processed WebP is
 committed, so a build never needs the network. Every slot is listed in

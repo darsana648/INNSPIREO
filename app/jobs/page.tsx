@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { jobs, jobsPage, site } from "@/lib/site";
+import { jobsPage, site } from "@/lib/site";
+import { jobs } from "@/lib/jobs";
 import PageHero from "@/components/sections/PageHero";
 import JobBoard from "@/components/sections/JobBoard";
 import GalleryStrip from "@/components/sections/GalleryStrip";

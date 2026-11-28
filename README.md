@@ -58,7 +58,10 @@ hover zoom), `.reveal` and `.marquee-track`.
 app/
   layout.tsx          fonts, metadata, header/footer shell, skip link
   page.tsx            home
-  about/ services/ jobs/ contact/ terms/
+  about/ services/ contact/ terms/
+  jobs/               vacancy list, and jobs/[id] per-vacancy pages
+  candidate/          create-profile, sign-in
+  employer/           register
   not-found.tsx
   globals.css         design tokens + component classes
 components/
@@ -69,7 +72,8 @@ components/
                       FaqSection, PageHero, ContactForm, JobBoard
   ui/                 Reveal, Counter, Marquee, Accordion, SectionHeading, Arrow
 lib/
-  site.ts             ALL copy and data
+  site.ts             ALL site copy and data
+  jobs.ts             careers data: categories, vacancies, employers
 scripts/
   generate-images.mjs draws every image in public/images
 public/images/        generated artwork (WebP)
@@ -163,7 +167,19 @@ These need a decision or real data before launch:
 8. **The team card image is a kitchen scene, not a portrait of Biju Mohamed.**
    Using a stock face for a named person would misrepresent them. Replace with
    a real portrait.
-9. **The twelve vacancies on `/jobs` are samples** (`jobs` in `lib/site.ts`).
+9. **No backend behind any form.** The contact, candidate-profile and
+   employer-registration forms validate and then open a prefilled email.
+   Candidate sign-in has nothing to authenticate against, so it says so
+   rather than faking a session — see
+   [`CandidateSignInForm`](components/sections/CandidateSignInForm.tsx).
+   Each has one `onSubmit` to swap for a POST when an API exists.
+10. **Employers are described, not named.** Each vacancy carries an employer
+   profile — type, size, location, established, about, what they offer — but
+   no company name and, deliberately, **no contact details**: the `Employer`
+   type has no field for them, so none can leak. Applications route through
+   Innspireo, which is both the agency model and the right privacy posture.
+   Swap in real client names when they are confirmed.
+11. **The twelve vacancies on `/jobs` are samples** (`jobs` in `lib/site.ts`).
    Replace them with real openings, or wire the page to whatever system the
    team keeps them in. Category counts and the page's four figures are derived
    from the list, so they stay correct automatically. "Apply" opens a prefilled

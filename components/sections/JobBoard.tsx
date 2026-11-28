@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 
-import { jobCategories, jobs, site, type JobCategory } from "@/lib/site";
+import Link from "next/link";
+
+import { formatPosted, jobCategories, jobs, type JobCategory } from "@/lib/jobs";
 import Arrow from "@/components/ui/Arrow";
 import Reveal from "@/components/ui/Reveal";
 
@@ -75,13 +77,20 @@ export default function JobBoard() {
       <ul className="mt-6 border-t border-rule/20">
         {shown.map((job, i) => (
           <Reveal key={job.id} delay={Math.min(i, 6) * 70} as="li">
-            <article className="group border-b border-rule/20 py-8">
+            <article className="group relative border-b border-rule/20 py-8 transition-colors duration-300 hover:bg-white/[0.02]">
               <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                 <div className="md:max-w-2xl">
                   <span className="kicker">{job.category}</span>
 
-                  <h3 className="mt-3 text-lg transition-colors duration-300 group-hover:text-rule md:text-xl">
-                    {job.title}
+                  <h3 className="mt-3 text-lg md:text-xl">
+                    <Link
+                      href={`/jobs/${job.id}`}
+                      className="transition-colors duration-300 group-hover:text-rule"
+                    >
+                      {/* stretches over the row, so the whole card is clickable */}
+                      <span className="absolute inset-0" aria-hidden="true" />
+                      {job.title}
+                    </Link>
                   </h3>
 
                   <p className="mt-3 text-[0.95rem] leading-[1.8] text-body/75">
@@ -101,20 +110,19 @@ export default function JobBoard() {
                       <dt className="text-body/50">Experience</dt>
                       <dd className="text-white">{job.experience}</dd>
                     </div>
+                    <div className="flex gap-2">
+                      <dt className="text-body/50">Posted</dt>
+                      <dd className="text-white">
+                        <time dateTime={job.posted}>{formatPosted(job.posted)}</time>
+                      </dd>
+                    </div>
                   </dl>
                 </div>
 
-                <a
-                  href={`mailto:${site.contact.email}?subject=${encodeURIComponent(
-                    `Application: ${job.title} (${job.location})`,
-                  )}&body=${encodeURIComponent(
-                    `I would like to apply for the ${job.title} role in ${job.location}.\n\nName:\nPhone:\nCurrent role:\nNotice period:\n\n(Please attach your CV.)`,
-                  )}`}
-                  className="btn shrink-0 !px-7 !py-3.5"
-                >
-                  <span>Apply</span>
+                <span className="btn pointer-events-none shrink-0 !px-7 !py-3.5">
+                  <span>View Role</span>
                   <Arrow />
-                </a>
+                </span>
               </div>
             </article>
           </Reveal>

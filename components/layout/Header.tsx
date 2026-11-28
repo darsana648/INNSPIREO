@@ -93,8 +93,11 @@ export default function Header() {
 
           <div className="flex items-center gap-5">
             {/* header CTA — the reference theme's "Book a table" slot */}
-            <Link href={site.jobsPath} className="btn hidden !px-7 !py-3.5 xl:inline-flex">
-              <span>Find a Job</span>
+            <Link
+              href="/candidate/create-profile"
+              className="btn hidden !px-7 !py-3.5 xl:inline-flex"
+            >
+              <span>Create Profile</span>
               <Arrow />
             </Link>
 

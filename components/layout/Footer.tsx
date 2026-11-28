@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { quickLinks, site } from "@/lib/site";
+import { accountLinks, quickLinks, site } from "@/lib/site";
 import Logo from "@/components/ui/Logo";
 import Marquee from "@/components/ui/Marquee";
 import Reveal from "@/components/ui/Reveal";
@@ -62,7 +62,7 @@ export default function Footer() {
       />
 
       {/* logo / links / social */}
-      <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10">
+      <div className="shell grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1.1fr_0.8fr] md:gap-10">
         <div>
           <Link href="/" aria-label={`${site.name} — home`}>
             <Logo />
@@ -82,6 +82,22 @@ export default function Footer() {
                   {...(item.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
+                  className="inline-block transition-colors duration-300 hover:text-gold"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Candidates and employers">
+          <h6 className="kicker">Candidates &amp; Employers</h6>
+          <ul className="mt-6 space-y-2.5 text-[0.95rem]">
+            {accountLinks.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
                   className="inline-block transition-colors duration-300 hover:text-gold"
                 >
                   {item.label}

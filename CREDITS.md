@@ -10,7 +10,7 @@ Regenerate with `npm run photos`. Originals are cached in `.photo-cache/`
 
 | Slot | Subject | Unsplash photo |
 |---|---|---|
-| `hero-dining.webp` | Bar and dining room under rows of warm filament bulbs | [photo-1543007630-9710e4a00a20](https://unsplash.com/photos/1543007630-9710e4a00a20) |
+| `hero-classic.webp` | Classic dining room laid with white linen and folded napkins | [photo-1550966871-3ed3cdb5ed0c](https://unsplash.com/photos/1550966871-3ed3cdb5ed0c) |
 | `banner-wide.webp` | Plated course being served at a candlelit table | [photo-1414235077428-338989a2e8c0](https://unsplash.com/photos/1414235077428-338989a2e8c0) |
 | `about-banner.webp` | Low-lit dining room with warm table lamps | [photo-1578474846511-04ba529f0b88](https://unsplash.com/photos/1578474846511-04ba529f0b88) |
 | `services-banner.webp` | Dining room under woven pendant lights | [photo-1590846406792-0adc7f938f1d](https://unsplash.com/photos/1590846406792-0adc7f938f1d) |

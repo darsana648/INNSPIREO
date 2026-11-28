@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node --max-old-space-size=4096 ./node_modules/next/dist/bin/next build",
     "start": "next start",
     "lint": "next lint",
     "clean": "node -e \"const{rmSync}=require('fs');for(const d of ['.next','.next-build'])rmSync(d,{recursive:true,force:true});console.log('cleared build cache')\"",

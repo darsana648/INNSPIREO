@@ -40,8 +40,13 @@ export default function Hero() {
         stays visible on the right instead of being flattened by a
         full-frame wash.
       */}
-      <div className="absolute inset-0 bg-gradient-to-r from-ground-deep/95 via-ground-deep/60 to-ground-deep/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ground via-transparent to-ground-deep/50" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/68 to-black/38" />
+      {/*
+        Vertical pass deepens the top in black, but settles into the page
+        colour at the very bottom so the hero meets the next section without
+        a visible step.
+      */}
+      <div className="absolute inset-0 bg-gradient-to-t from-ground-deep via-transparent to-black/45" />
 
       {/* content */}
       <div className="shell relative z-10 pt-40 pb-14 md:pt-48">
@@ -105,7 +110,7 @@ export default function Hero() {
       {/* letter-spaced strip across the base of the banner */}
       <Link
         href={site.jobsPath}
-        className="relative z-10 block border-t border-rule/20 bg-ground-deep/55 py-5 text-white/70 backdrop-blur-sm transition-colors duration-500 hover:text-gold"
+        className="relative z-10 block border-t border-rule/20 bg-black/45 py-5 text-white/70 backdrop-blur-sm transition-colors duration-500 hover:text-gold"
         aria-label="Browse hospitality jobs"
       >
         <Marquee text={hero.marquee} />

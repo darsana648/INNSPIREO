@@ -171,6 +171,17 @@ These need a decision or real data before launch:
 
 ## Troubleshooting
 
+### `JavaScript heap out of memory` during build
+
+The build worker exhausted the default Node heap on this machine. `npm run
+build` therefore runs Next through `node --max-old-space-size=4096`, which
+works the same on Windows and POSIX — unlike an inline `NODE_OPTIONS=`
+prefix, which Windows `cmd` does not understand.
+
+If a build is killed part-way, its cache can leave a stale prerendered page
+behind and the next build may reuse it. `npm run clean` before rebuilding
+clears that.
+
 ### `Cannot find module './883.js'` (or any `./<number>.js`)
 
 A stale build cache, not a code fault. `next dev` and `next build` write

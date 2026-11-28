@@ -70,7 +70,7 @@ export const hero = {
   title: ["We Build", "Exceptional", "Hospitality"],
   subtitle: "Explore the full spectrum of hospitality transformation.",
   lead: "We build exceptional hospitality experiences through",
-  image: "/images/hero-dining.webp",
+  image: "/images/hero-classic.webp",
   marquee: "hospitality management",
   rotating: [
     "World-Class Recruitment",

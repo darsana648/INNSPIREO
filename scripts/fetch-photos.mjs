@@ -40,12 +40,12 @@ const FORCE = process.argv.includes("--force");
 const PHOTOS = [
   // --- banners ---------------------------------------------------------
   {
-    slot: "hero-dining",
-    id: "photo-1543007630-9710e4a00a20",
+    slot: "hero-classic",
+    id: "photo-1550966871-3ed3cdb5ed0c",
     w: 3200,
     h: 1800,
     quality: 92,
-    what: "Bar and dining room under rows of warm filament bulbs",
+    what: "Classic dining room laid with white linen and folded napkins",
     pos: "centre",
   },
   {
